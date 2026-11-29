@@ -263,6 +263,16 @@ body.is-owner { background: var(--bg); }
 body.is-owner .modebar .seg { box-shadow: 0 0 0 1px var(--line); }
 .wrap { padding-block: 16px 24px; }
 .app { height: min(860px, calc(100vh - 100px)); }
+/* Laptop and desktop: keep the whole phone on screen, so the tab bar is never cut off. */
+@media (min-width: 480px) {
+  .wrap { min-height: calc(100vh - 57px); min-height: calc(100dvh - 57px); padding-block: 14px 18px; }
+  .app { min-height: 0; height: clamp(500px, calc(100vh - 92px), 860px); height: clamp(500px, calc(100dvh - 92px), 860px); }
+}
+@media (min-width: 980px) and (max-height: 760px) {
+  .pitch h1 { font-size: 36px; margin: 12px 0 10px; }
+  .pitch p { font-size: 16px; }
+  .pitch ul { margin-top: 16px; }
+}
 @media (max-width: 479px) { .app { height: calc(100dvh - 60px); } .modebar { padding-block: 8px; } .wrap { padding: 0; } }
 
 .owner { max-width: 1320px; margin: 0 auto; padding-block: 14px 24px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
